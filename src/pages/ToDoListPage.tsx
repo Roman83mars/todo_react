@@ -26,7 +26,7 @@ export const ToDoListPage = () => {
         setTodos(newToDos);
     }
 
-    const deieteToDo = (toDoItem: ToDo) => {
+    const deleteToDo = (toDoItem: ToDo) => {
         const newToDos = todos.filter(todo => todo.id !== toDoItem.id);
         setTodos(newToDos);
     }
@@ -35,7 +35,7 @@ export const ToDoListPage = () => {
         <>
             <Header />
             <Form createNewToDo={createNewToDo} />
-            <ToDoList todos={todos} updateToDo={updateToDo} deieteToDo={deieteToDo} />
+            <ToDoList todos={todos} updateToDo={updateToDo} deleteToDo={deleteToDo} />
         </>
     );
 }

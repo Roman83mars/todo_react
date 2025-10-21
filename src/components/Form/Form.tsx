@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import './Form.scss';
+import { ToastContainer, toast } from 'react-toastify';
 
 export const Form = (props: { createNewToDo: Function }) => {
+    const notify = () => toast('Новая задача добавлена!', {
+        position: 'bottom-right',
+    });
     const [text, setText] = useState<string>('');
 
     const formSubmit = () => {
@@ -20,7 +24,8 @@ export const Form = (props: { createNewToDo: Function }) => {
                         type="text"
                         onChange={(e) => setText(e.target.value)}
                     />
-                    <button></button>
+                    <button onClick={notify}></button>
+                    <ToastContainer />
                 </label>
             </form>
         </div>
