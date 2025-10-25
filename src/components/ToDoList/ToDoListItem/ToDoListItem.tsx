@@ -1,6 +1,10 @@
 import { ToDo } from '../../../models/todo-item';
-import './ToDoListItem.scss';
 import { ToastContainer, toast } from 'react-toastify';
+import { ToDoItem, ToDoItemControl, ToDoItemControls, ToDoItemText } from './ToDoListItem.styled';
+
+import checkIcon from '../../../assets/images/check.png'
+import uncheckIcon from '../../../assets/images/uncheck.png'
+import trashIcon from '../../../assets/images/trash.png'
 
 export const ToDoListItem = (props: { toDoItem: ToDo, updateToDo: Function, deleteToDo: Function }) => {
     const updateNotify = () => toast('Задача изменена!', {
@@ -15,21 +19,21 @@ export const ToDoListItem = (props: { toDoItem: ToDo, updateToDo: Function, dele
         }, 1000);
     };
     return (
-        <li className="todo-list-item__wrapper">
-            <span>{props.toDoItem.text}</span>
-            <div className="todo-list-item__buttons">
-                <button
-                    className="btn-trash"
+        <ToDoItem>
+            <ToDoItemText>{props.toDoItem.text}</ToDoItemText>
+            <ToDoItemControls>
+                <ToDoItemControl
+                    icon={trashIcon}
                     onClick={deleteNotify}
-                ></button>
+                ></ToDoItemControl>
                 <ToastContainer />
-                <button
-                    className={props.toDoItem.isDone ? 'btn-check' : 'btn-uncheck'}
+                <ToDoItemControl
+                    icon={props.toDoItem.isDone ? checkIcon : uncheckIcon}
                     onClick={() => props.updateToDo(props.toDoItem)}
                     onMouseDown={updateNotify}
-                ></button>
+                ></ToDoItemControl>
                 <ToastContainer />
-            </div>
-        </li>
+            </ToDoItemControls>
+        </ToDoItem>
     );
 }

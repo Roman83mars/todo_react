@@ -1,13 +1,12 @@
-import { Link } from "react-router-dom"
 import { ToDo } from "../../models/todo-item"
-import classes from './ListItem.module.scss'
+import { ListLink } from "./ListItem.styled"
 
 export const ListItem = ({ todo }: { todo: ToDo }) => {
     return (
-        <Link
-            className={`${classes.link} ${todo.isDone ? classes.done : classes.notDone}`}
+        <ListLink
+            $isDone={todo.isDone}
             to={`/list/${todo.id}`}
             rel="noreferrer"
-        >{todo.text}</Link>
+        >{todo.text}</ListLink>
     )
 }

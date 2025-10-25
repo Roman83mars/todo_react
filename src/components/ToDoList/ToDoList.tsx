@@ -1,6 +1,6 @@
 import { ToDoListItem } from "./ToDoListItem/ToDoListItem";
-import "./ToDoList.scss";
 import { ToDo } from "../../models/todo-item";
+import { ToDoContainer, ToDoLists } from "./ToDoList.styled";
 
 export const ToDoList = (props: { todos: ToDo[], updateToDo: Function, deleteToDo: Function }) => {
     const checkedList = () => {
@@ -19,13 +19,13 @@ export const ToDoList = (props: { todos: ToDo[], updateToDo: Function, deleteToD
     }
 
     return (
-        <div className="todo-container">
-            <ul className="todo-list failed">
+        <ToDoContainer>
+            <ToDoLists $isDone={false}>
                 {checkedList()}
-            </ul>
-            <ul className="todo-list completed">
+            </ToDoLists>
+            <ToDoLists $isDone={true}>
                 {unCheckedList()}
-            </ul>
-        </div>
+            </ToDoLists>
+        </ToDoContainer>
     );
 }

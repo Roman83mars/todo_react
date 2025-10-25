@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import './Form.scss';
 import { ToastContainer, toast } from 'react-toastify';
+import { FormControl, FormBlock, FormField, FormLabel, FormWrapper } from './Form.styled';
+
+import plusIcon from '../../assets/images/plus.png'
 
 export const Form = (props: { createNewToDo: Function }) => {
     const notify = () => toast('Новая задача добавлена!', {
@@ -17,18 +19,18 @@ export const Form = (props: { createNewToDo: Function }) => {
     }
 
     return (
-        <div className="form-wrapper">
-            <form action="#" onSubmit={formSubmit}>
-                <label>
-                    <input
+        <FormWrapper>
+            <FormBlock action="#" onSubmit={formSubmit}>
+                <FormLabel>
+                    <FormField
                         value={text}
                         type="text"
                         onChange={(e) => setText(e.target.value)}
                     />
-                    <button onClick={notify}></button>
+                    <FormControl onClick={notify} icon={plusIcon} />
                     <ToastContainer />
-                </label>
-            </form>
-        </div>
+                </FormLabel>
+            </FormBlock>
+        </FormWrapper>
     );
 }
