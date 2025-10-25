@@ -8,7 +8,8 @@ export const HeaderBlock = styled.header`
     right: 0;
     left: 0;
     height: 50px;
-    background-color: #4682b4;
+    transition: background-color .2s;
+    background-color: ${({ theme }) => theme.colors.backgroundPrimary};
     display: flex;
     align-items: center;
 `
@@ -20,6 +21,7 @@ export const HeaderContainer = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
 `
 
 export const HeaderLink = styled(NavLink)`
@@ -30,4 +32,19 @@ export const HeaderLink = styled(NavLink)`
     &.active {
         color: #ffffff33;
     }
+`
+
+export const HeaderToggleBlock = styled.div`
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+`
+
+export const HeaderToggleControl = styled.button`
+    color: ${({ theme }) => theme.colors.backgroundPrimary};
+    background-color: ${({ theme }) => theme.colors.backgroundSecondary};
+    transition: background-color .2s;
+    border: none;
+    border-radius: 10px;
 `

@@ -6,15 +6,15 @@ export const ToDoList = (props: { todos: ToDo[], updateToDo: Function, deleteToD
     const checkedList = () => {
         return props.todos
             .filter(item => !item.isDone)
-            .map((item, index) => {
-                return <ToDoListItem key={index} toDoItem={item} updateToDo={props.updateToDo} deleteToDo={props.deleteToDo} />
+            .map((item) => {
+                return <ToDoListItem key={item.id} toDoItem={item} updateToDo={props.updateToDo} deleteToDo={props.deleteToDo} />
             });
     }
     const unCheckedList = () => {
         return props.todos
             .filter(item => item.isDone)
-            .map((item, index) => {
-                return <ToDoListItem key={index} toDoItem={item} updateToDo={props.updateToDo} deleteToDo={props.deleteToDo} />
+            .map((item) => {
+                return <ToDoListItem key={item.id} toDoItem={item} updateToDo={props.updateToDo} deleteToDo={props.deleteToDo} />
             })
     }
 
